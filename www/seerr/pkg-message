@@ -1,0 +1,32 @@
+[
+{ type: install
+  message: <<EOM
+==============================================================================
+
+Seerr has been installed.
+
+To enable seerr, add the following to /etc/rc.conf:
+
+    seerr_enable="YES"
+
+Then start it with:
+
+    service seerr start
+
+Seerr will be available at http://localhost:5055
+
+Configuration and database are stored in %%DATADIR%%/config/
+
+To run on a different port, set in /etc/rc.conf:
+
+    seerr_port="5055"
+
+NOTE: If building from ports rather than installing via pkg, node22 should
+be installed via pkg(8) before building to avoid rebuilding it from source:
+
+    pkg install node22
+
+==============================================================================
+EOM
+}
+]

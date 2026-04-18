@@ -1,0 +1,8 @@
+Seerr is an open-source media request and discovery manager that supports
+Jellyfin, Plex, and Emby. It provides a clean web interface for users to
+discover and request movies and TV shows, integrating with Sonarr and Radarr
+to handle downloading and organizing media.
+
+Seerr is the result of the merger of the Overseerr and Jellyseerr projects.
+
+WWW: https://docs.seerr.dev/

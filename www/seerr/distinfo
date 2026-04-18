@@ -1,0 +1,7 @@
+TIMESTAMP = 1745000000
+SHA256 (v3.2.0.tar.gz) = e9c4c49f16da99516e0baf5968dc2c0221f6f22fd16a57c922810165bb57861b
+SIZE (v3.2.0.tar.gz) = 2583238
+SHA256 (seerr-3.2.0-node22-amd64-modules.tar.gz) = e6382f11a8c475eed48ce749b83e665f2d71c66f7f8448cc673bc5c6a9b01257
+SIZE (seerr-3.2.0-node22-amd64-modules.tar.gz) = 227203545
+SHA256 (pnpm-10.24.0.tgz) = 196f4bd174ebcbd99786b33452f144cb2dc32ef4e7138ed44491e9d43d702d75
+SIZE (pnpm-10.24.0.tgz) = 4177720

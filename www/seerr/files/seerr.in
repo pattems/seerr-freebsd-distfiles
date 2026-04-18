@@ -1,0 +1,68 @@
+#!/bin/sh
+
+# PROVIDE: seerr
+# REQUIRE: NETWORKING DAEMON
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="seerr"
+rcvar="seerr_enable"
+
+load_rc_config $name
+
+: ${seerr_enable:=NO}
+: ${seerr_user:=seerr}
+: ${seerr_group:=seerr}
+: ${seerr_port:=5055}
+: ${seerr_dir:=%%DATADIR%%}
+: ${seerr_log:=/var/log/seerr.log}
+
+pidfile="/var/run/${name}.pid"
+command="%%LOCALBASE%%/bin/node22"
+command_args="${seerr_dir}/dist/index.js >> ${seerr_log} 2>&1 &"
+procname="%%LOCALBASE%%/bin/node22"
+
+start_precmd="${name}_prestart"
+start_cmd="${name}_start"
+stop_cmd="${name}_stop"
+status_cmd="${name}_status"
+
+seerr_prestart()
+{
+	if [ ! -d "${seerr_dir}/config" ]; then
+		mkdir -p "${seerr_dir}/config"
+		chown ${seerr_user}:${seerr_group} "${seerr_dir}/config"
+	fi
+}
+
+seerr_start()
+{
+	echo "Starting ${name}."
+	/usr/sbin/daemon -u ${seerr_user} -p ${pidfile} -f \
+		/usr/bin/env NODE_ENV=production PORT=${seerr_port} \
+		CONFIG_DIRECTORY=${seerr_dir}/config \
+		${command} ${seerr_dir}/dist/index.js
+}
+
+seerr_stop()
+{
+	if [ -f "${pidfile}" ]; then
+		echo "Stopping ${name}."
+		kill $(cat ${pidfile}) 2>/dev/null
+		rm -f ${pidfile}
+	else
+		echo "${name} is not running."
+	fi
+}
+
+seerr_status()
+{
+	if [ -f "${pidfile}" ] && kill -0 $(cat ${pidfile}) 2>/dev/null; then
+		echo "${name} is running as pid $(cat ${pidfile})."
+	else
+		echo "${name} is not running."
+	fi
+}
+
+run_rc_command "$1"
