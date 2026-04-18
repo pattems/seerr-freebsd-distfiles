@@ -125,10 +125,11 @@ The port uses three distfiles:
 | File | Source | Description |
 |------|--------|-------------|
 | `v3.2.0.tar.gz` | GitHub releases | Seerr source code |
-| `seerr-3.2.0-node22-amd64-modules.tar.gz` | This repo's releases | Pre-built node_modules |
+| `seerr-3.2.0-node22-amd64-modules.tar.gz` | [pattems/seerr-freebsd-amd64](https://github.com/pattems/seerr-freebsd-amd64/releases) | Pre-built node_modules |
 | `pnpm-10.24.0.tgz` | npm registry | pnpm package manager |
 
-The `node_modules` prefetch tarball can be regenerated with:
+The `node_modules` prefetch tarball is hosted at
+[pattems/seerr-freebsd-amd64](https://github.com/pattems/seerr-freebsd-amd64/releases).
 
 ```sh
 cd /usr/ports/www/seerr
@@ -137,3 +138,8 @@ make prefetch
 
 This requires network access and takes several minutes. The resulting tarball
 must be uploaded to the distfiles hosting location and `distinfo` updated.
+
+## License
+
+The port framework files in this repository are MIT licensed. Seerr itself is
+also MIT licensed. See [seerr's license](https://github.com/seerr-team/seerr/blob/main/LICENSE).

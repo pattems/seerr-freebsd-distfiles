@@ -1,8 +1,8 @@
-PORTNAME=	seerr
-DISTVERSION=	3.2.0
-CATEGORIES=	www
+PORTNAME=    seerr
+DISTVERSION= 3.2.0
+CATEGORIES=  www
 
-MAINTAINER=	your@email.com
+MAINTAINER=	patrick@crandol.com
 COMMENT=	Open-source media request and discovery manager for Jellyfin, Plex, and Emby
 WWW=		https://docs.seerr.dev/
 
@@ -17,7 +17,7 @@ PNPM_VERSION=	10.24.0
 PREFETCH_FILE=	${PORTNAME}-${DISTVERSION}-node22-amd64-modules.tar.gz
 
 MASTER_SITES=	https://github.com/seerr-team/seerr/archive/refs/tags/:source \
-		https://github.com/pattems/seerr-freebsd-distfiles/releases/download/v${DISTVERSION}/:prefetch \
+		https://github.com/pattems/seerr-freebsd-amd64/releases/download/v${DISTVERSION}/:prefetch \
 		https://registry.npmjs.org/pnpm/-/:pnpm
 
 DISTFILES=	v${DISTVERSION}.tar.gz:source \
